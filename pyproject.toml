@@ -1,0 +1,64 @@
+[project]
+name = "inlet-ai"
+version = "0.1.0"
+description = "Import ChatGPT, Claude, Grok, Perplexity, and Gemini histories into Grok."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marco Foellmer" }]
+requires-python = ">=3.11"
+keywords = ["grok", "chatgpt", "claude", "gemini", "perplexity", "import", "chat-history"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "rich>=13.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/maf4711/inlet"
+Repository = "https://github.com/maf4711/inlet"
+Issues = "https://github.com/maf4711/inlet/issues"
+
+[project.scripts]
+inlet = "inlet.cli:main"
+inlet-ai = "inlet.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "inlet"
+module-root = "src"
+source-include = ["src/inlet/viewer/app.html"]
+
+[dependency-groups]
+dev = [{ include-group = "lint" }, { include-group = "test" }]
+lint = ["ruff>=0.12", "ty>=0.0.1"]
+test = ["pytest>=8.3", "pytest-cov>=6.0"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = ["--cov=inlet", "--cov-report=term-missing"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["inlet"]
+branch = true
+omit = ["src/inlet/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__."]

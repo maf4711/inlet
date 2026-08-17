@@ -1,0 +1,55 @@
+{
+  "conversations": [
+    {
+      "uuid": "c-1",
+      "name": "Refactor inlet parsers",
+      "created_at": "2026-04-01T10:00:00Z",
+      "updated_at": "2026-04-01T11:00:00Z",
+      "project_uuid": "p-1",
+      "account": {"uuid": "acc-1"},
+      "summary": "Parser layout",
+      "chat_messages": [
+        {
+          "uuid": "cm-1",
+          "sender": "human",
+          "text": "How should I structure parsers?",
+          "created_at": "2026-04-01T10:00:00Z",
+          "updated_at": "2026-04-01T10:00:00Z",
+          "content": [{"type": "text", "text": "How should I structure parsers?"}],
+          "attachments": [],
+          "files": []
+        },
+        {
+          "uuid": "cm-2",
+          "sender": "assistant",
+          "text": "One module per provider, one detector.",
+          "created_at": "2026-04-01T10:01:00Z",
+          "updated_at": "2026-04-01T10:01:00Z",
+          "content": [
+            {"type": "thinking", "thinking": "Keep it simple."},
+            {"type": "text", "text": "One module per provider, one detector."}
+          ],
+          "attachments": [{"file_name": "note.txt", "extracted_content": "official exports only"}],
+          "files": []
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "uuid": "p-1",
+      "name": "Inlet",
+      "description": "AI history importer",
+      "prompt_template": "You are helping build Inlet.",
+      "docs": [{"file_name": "notes.md", "extracted_content": "Use official exports only."}]
+    }
+  ],
+  "memories": [
+    {
+      "account_uuid": "acc-1",
+      "conversations_memory": "Prefers German UI copy.",
+      "project_memories": {"p-1": "Purpose: import chats into Grok."}
+    }
+  ],
+  "users": [{"uuid": "acc-1", "full_name": "Marco", "email_address": "user@example.com"}]
+}

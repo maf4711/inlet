@@ -1,0 +1,51 @@
+[
+  {
+    "id": "conv-cologne",
+    "title": "Plan a weekend in Cologne",
+    "create_time": 1713350400.0,
+    "update_time": 1713354000.0,
+    "current_node": "m3",
+    "conversation_template_id": "proj-travel",
+    "is_archived": false,
+    "mapping": {
+      "root": {"id": "root", "parent": null, "children": ["m1"], "message": null},
+      "m1": {
+        "id": "m1",
+        "parent": "root",
+        "children": ["m2"],
+        "message": {
+          "id": "m1",
+          "author": {"role": "user"},
+          "create_time": 1713350400.0,
+          "content": {"content_type": "text", "parts": ["What should I do in Cologne on Saturday?"]}
+        }
+      },
+      "m2": {
+        "id": "m2",
+        "parent": "m1",
+        "children": ["m3"],
+        "message": {
+          "id": "m2",
+          "author": {"role": "assistant"},
+          "create_time": 1713350500.0,
+          "metadata": {"model_slug": "gpt-4o"},
+          "content": {"content_type": "text", "parts": ["Start at the cathedral, then walk to the Rhine."]}
+        }
+      },
+      "m3": {
+        "id": "m3",
+        "parent": "m2",
+        "children": [],
+        "message": {
+          "id": "m3",
+          "author": {"role": "user"},
+          "create_time": 1713350600.0,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": ["Add a chocolate museum stop.", {"content_type": "image_asset_pointer", "asset_pointer": "file-service://file-abc"}]
+          }
+        }
+      }
+    }
+  }
+]

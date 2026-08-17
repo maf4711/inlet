@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inlet Harbor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #08110f;
+      --sea: #143833;
+      --foam: #e8f4ee;
+      --paper: #efe4cf;
+      --buoy: #e85d04;
+      --chart: #c6a15b;
+      --mute: #8aa39a;
+      --line: rgba(232, 244, 238, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: var(--foam); }
+    body {
+      font-family: "Newsreader", "Iowan Old Style", serif;
+      letter-spacing: 0.01em;
+      background-image:
+        radial-gradient(1200px 600px at 10% -10%, rgba(20, 56, 51, 0.9), transparent 55%),
+        radial-gradient(900px 500px at 110% 10%, rgba(232, 93, 4, 0.12), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: end;
+      padding: 1.6rem 1.8rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 0.85;
+      margin: 0;
+      font-weight: 700;
+    }
+    .brand span { color: var(--buoy); }
+    .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--chart);
+      margin: 0.55rem 0 0;
+    }
+    .stats {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--mute);
+      text-align: right;
+    }
+    .tide {
+      height: 18px;
+      margin: 0;
+      display: block;
+      width: 100%;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      min-height: calc(100vh - 150px);
+    }
+    aside {
+      border-right: 1px solid var(--line);
+      padding: 1rem;
+      overflow: auto;
+    }
+    .controls { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.8rem; }
+    input, select {
+      width: 100%;
+      background: rgba(8, 17, 15, 0.6);
+      color: var(--foam);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 0.55rem 0.65rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+    }
+    input:focus, select:focus { outline: 1px solid var(--chart); }
+    .stamps { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    button.stamp {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px dashed var(--chart);
+      background: transparent;
+      color: var(--chart);
+      padding: 0.25rem 0.45rem;
+      cursor: pointer;
+    }
+    button.stamp.on { background: var(--buoy); color: var(--ink); border-style: solid; border-color: var(--buoy); }
+    .conv {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      color: inherit;
+      padding: 0.7rem 0.15rem;
+      cursor: pointer;
+      font: inherit;
+    }
+    .conv.active { background: rgba(232, 93, 4, 0.08); }
+    .conv h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.02rem;
+      margin: 0 0 0.2rem;
+      font-weight: 500;
+    }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--mute); }
+    main { padding: 1.4rem 1.8rem 4rem; overflow: auto; }
+    .empty { color: var(--mute); font-style: italic; }
+    article header.local {
+      display: block;
+      border: 0;
+      padding: 0 0 1rem;
+    }
+    .seal {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--chart);
+      padding: 0.2rem 0.45rem;
+      margin-right: 0.4rem;
+    }
+    article h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 0.4rem 0 0.3rem;
+    }
+    .turn {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .who {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chart);
+      padding-top: 0.25rem;
+    }
+    .who.assistant { color: var(--buoy); }
+    .body { white-space: pre-wrap; font-size: 1.05rem; line-height: 1.45; max-width: 68ch; }
+    .cite {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--mute);
+      margin-top: 0.5rem;
+    }
+    a { color: var(--chart); }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); max-height: 42vh; }
+      header { grid-template-columns: 1fr; }
+      .stats { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="brand">IN<span>LET</span></p>
+      <p class="tag">all rivers → grok harbor</p>
+    </div>
+    <div class="stats" id="stats">loading archive…</div>
+  </header>
+  <svg class="tide" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 10 Q 75 0 150 10 T 300 10 T 450 10 T 600 10 T 750 10 T 900 10 T 1050 10 T 1200 10" fill="none" stroke="#c6a15b" stroke-width="1.2"/>
+  </svg>
+  <div class="shell">
+    <aside>
+      <div class="controls">
+        <input id="q" placeholder="search the log…" />
+        <select id="project"><option value="">all projects</option></select>
+        <div class="stamps" id="stamps"></div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <main id="main">
+      <p class="empty">Select a conversation from the log.</p>
+    </main>
+  </div>
+  <script>
+    const state = { archive: null, provider: "all", query: "", project: "", active: null };
+    const $ = (id) => document.getElementById(id);
+
+    fetch("./archive.json").then(r => {
+      if (!r.ok) throw new Error("missing archive.json");
+      return r.json();
+    }).then(data => {
+      state.archive = data;
+      const s = data.stats || {};
+      $("stats").innerHTML =
+        (s.conversations || 0) + " conversations<br>" +
+        (s.messages || 0) + " messages<br>" +
+        (s.projects || 0) + " projects";
+      const providers = ["all", ...new Set((data.conversations || []).map(c => c.provider))];
+      $("stamps").innerHTML = providers.map(p =>
+        `<button class="stamp${p==="all"?" on":""}" data-p="${p}">${p}</button>`
+      ).join("");
+      const projects = [...new Set((data.conversations || []).map(c => c.project_name).filter(Boolean))];
+      for (const name of projects.sort()) {
+        const opt = document.createElement("option");
+        opt.value = name; opt.textContent = name;
+        $("project").appendChild(opt);
+      }
+      $("stamps").addEventListener("click", ev => {
+        const btn = ev.target.closest("button.stamp");
+        if (!btn) return;
+        state.provider = btn.dataset.p;
+        for (const b of $("stamps").querySelectorAll("button")) b.classList.toggle("on", b === btn);
+        renderList();
+      });
+      $("q").addEventListener("input", ev => { state.query = ev.target.value.toLowerCase(); renderList(); });
+      $("project").addEventListener("change", ev => { state.project = ev.target.value; renderList(); });
+      renderList();
+    }).catch(err => {
+      $("stats").textContent = "no archive yet — run inlet import";
+      $("main").innerHTML = `<p class="empty">${err.message}. Import an export, then serve this harbor.</p>`;
+    });
+
+    function filtered() {
+      const q = state.query;
+      return (state.archive.conversations || []).filter(c => {
+        if (state.provider !== "all" && c.provider !== state.provider) return false;
+        if (state.project && c.project_name !== state.project) return false;
+        if (!q) return true;
+        const blob = (c.title + " " + (c.preview || "") + " " + (c.messages||[]).map(m => m.text).join(" ")).toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
+    function renderList() {
+      const rows = filtered();
+      $("list").innerHTML = rows.map(c => `
+        <button class="conv${state.active===c.id?" active":""}" data-id="${c.id}">
+          <h3>${escapeHtml(c.title || "Untitled")}</h3>
+          <div class="meta">${c.provider} · ${(c.created_at || "").slice(0,10) || "—"} · ${c.message_count || (c.messages||[]).length} msgs</div>
+        </button>
+      `).join("") || `<p class="empty">No matches in this tide.</p>`;
+      $("list").onclick = ev => {
+        const btn = ev.target.closest("button.conv");
+        if (!btn) return;
+        state.active = btn.dataset.id;
+        renderList();
+        renderMain(rows.find(c => c.id === btn.dataset.id) || (state.archive.conversations || []).find(c => c.id === btn.dataset.id));
+      };
+    }
+
+    function renderMain(c) {
+      if (!c) return;
+      const turns = (c.messages || []).map(m => `
+        <div class="turn">
+          <div class="who ${m.role}">${m.role}</div>
+          <div>
+            <div class="body">${escapeHtml(m.text || "")}</div>
+            ${(m.citations||[]).map(x => `<div class="cite">${escapeHtml(x.title || x.url || "")}</div>`).join("")}
+          </div>
+        </div>
+      `).join("");
+      $("main").innerHTML = `
+        <article>
+          <header class="local">
+            <span class="seal">${c.provider}</span>
+            <span class="meta">${escapeHtml(c.project_name || "no project")} · ${escapeHtml((c.created_at || "").slice(0,19) || "—")}</span>
+            <h1>${escapeHtml(c.title || "Untitled")}</h1>
+          </header>
+          ${turns}
+        </article>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+  </script>
+</body>
+</html>

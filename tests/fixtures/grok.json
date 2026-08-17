@@ -1,0 +1,48 @@
+{
+  "conversations": [
+    {
+      "conversation": {
+        "id": "g-1",
+        "title": "HomePod radio plan",
+        "create_time": "2026-02-01T12:00:00Z",
+        "modify_time": "2026-02-01T12:10:00Z",
+        "user_id": "u-1",
+        "starred": true,
+        "system_prompt_name": "house-radio"
+      },
+      "responses": [
+        {
+          "response": {
+            "_id": "r1",
+            "parent_response_id": null,
+            "sender": "human",
+            "message": "Play Depeche Mode everywhere",
+            "create_time": {"$date": {"$numberLong": "1738411200000"}},
+            "model": "grok-3"
+          },
+          "share_link": {}
+        },
+        {
+          "response": {
+            "_id": "r2",
+            "parent_response_id": "r1",
+            "sender": "assistant",
+            "message": "Start the Apple Music station and AirPlay to all HomePods.",
+            "create_time": {"$date": {"$numberLong": "1738411260000"}},
+            "model": "grok-3",
+            "cited_web_search_results": [{"url": "https://example.com", "title": "AirPlay", "preview": "stream"}]
+          },
+          "share_link": {}
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "gp-1",
+      "name": "House Radio",
+      "instructions": "Control HomePods.",
+      "personality": "Terse operator"
+    }
+  ]
+}

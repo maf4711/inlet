@@ -1,0 +1,24 @@
+[
+  {
+    "header": "Gemini",
+    "title": "Used Gemini Apps",
+    "titleUrl": "https://gemini.google.com/app/c/gem-1",
+    "time": "2026-03-01T09:00:00.000Z",
+    "products": ["Gemini Apps"],
+    "details": [
+      {"name": "Request", "value": "Explain thunderbolt networking"},
+      {"name": "Response", "value": "Thunderbolt can carry IP over a mesh of Macs."}
+    ]
+  },
+  {
+    "header": "Gemini",
+    "title": "Used Gemini Apps",
+    "titleUrl": "https://gemini.google.com/app/c/gem-1",
+    "time": "2026-03-01T09:01:00.000Z",
+    "products": ["Gemini Apps"],
+    "details": [
+      {"name": "Request", "value": "What about MTU?"},
+      {"name": "Response", "value": "Jumbo frames help throughput."}
+    ]
+  }
+]
